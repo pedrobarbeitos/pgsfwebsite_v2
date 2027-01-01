@@ -3,7 +3,7 @@ import "./AboutCard.scss";
 
 function AboutCard() {
   return (
-    <div className="textCard">
+    <div className="textCard aboutCard">
       <div className="topText">
         <h1>
           <b>About us</b>
@@ -27,7 +27,6 @@ function AboutCard() {
           aspects of sustainability.
         </h2>
         <br></br>
-        <br></br>
         <h2>81 Shirland Road, London W9 2EL</h2>
         <h2>
           <b>
@@ -37,6 +36,11 @@ function AboutCard() {
           </b>
         </h2>
         <h2>07787 416800</h2>
+        <p className="companyDetails">
+          PGSF Architects Ltd, registered in England and Wales no. 17178298
+          <br></br>
+          Registered office: 81B Shirland Road, London W9 2EL
+        </p>
       </div>
     </div>
   );
