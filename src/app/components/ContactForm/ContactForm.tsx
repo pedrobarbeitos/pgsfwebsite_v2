@@ -22,18 +22,21 @@ export default function ContactForm() {
   });
 
   const processForm: SubmitHandler<ContactFormInputs> = async (data) => {
-    const result = await sendEmail(data);
+    try {
+      const result = await sendEmail(data);
 
-    if (result?.success) {
-      console.log({ data: result.data });
-      toast.success("Email sent!");
-      reset();
-      return;
+      if (result?.success) {
+        toast.success("Thank you, your message has been sent.");
+        reset();
+        return;
+      }
+    } catch (error) {
+      console.error(error);
     }
 
-    // toast error
-    console.log(result?.error);
-    toast.error("Something went wrong!");
+    toast.error(
+      "Sorry, your message could not be sent. Please email pedro@pgsfarchitects.co.uk instead."
+    );
   };
 
   return (
@@ -41,7 +44,7 @@ export default function ContactForm() {
       <div>
         <input placeholder="name" className="nameInput" {...register("name")} />
         {errors.name?.message && (
-          <p className="nameInput">{errors.name.message}</p>
+          <p className="errorMessage">{errors.name.message}</p>
         )}
       </div>
 

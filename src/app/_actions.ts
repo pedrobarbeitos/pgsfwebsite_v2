@@ -3,7 +3,6 @@
 import { z } from 'zod'
 import { Resend } from 'resend'
 import { ContactFormSchema, FormDataSchema } from './lib/schema'
-import ContactFormEmail from './email/contact-form-email'
 
 
 type Inputs = z.infer<typeof FormDataSchema>
@@ -21,7 +20,6 @@ export async function addEntry(data: Inputs) {
 }
 
 type ContactFormInputs = z.infer<typeof ContactFormSchema>
-const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function sendEmail(data: ContactFormInputs) {
   const result = ContactFormSchema.safeParse(data)
@@ -29,16 +27,22 @@ export async function sendEmail(data: ContactFormInputs) {
   if (result.success) {
     const { name, email, message } = result.data
     try {
-      const data = await resend.emails.send({
+      const resend = new Resend(process.env.RESEND_API_KEY)
+      // Resend reports a rejected email in `error` instead of throwing.
+      const { error } = await resend.emails.send({
         from: 'Acme <onboarding@resend.dev>',
         to: ['barbeitos.pedro@gmail.com'],
         subject: 'Contact form submission',
-        text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
-        react: ContactFormEmail({ name, email, message })
+        text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`
       })
-      return { success: true, data }
+      if (error) {
+        console.error('Contact form email rejected:', error)
+        return { success: false }
+      }
+      return { success: true }
     } catch (error) {
-      return { success: false, error }
+      console.error('Contact form email failed:', error)
+      return { success: false }
     }
   }
 
