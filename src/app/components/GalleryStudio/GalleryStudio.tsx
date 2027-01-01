@@ -7,6 +7,7 @@ import ContactCard from "../ContactCard/ContactCard";
 import AboutCard from "../AboutCard/AboutCard";
 import Image from "next/image";
 import profileImages from "../../lib/profileImages";
+import { imageSizes } from "../../lib/imageSizes";
 
 const textCard02 = {
   name: "Sara Feio",
@@ -94,10 +95,9 @@ function GalleryStudio() {
         src={profileImages[0].img}
         alt={profileImages[0].desc}
         className="image"
-        width={1500}
-        height={2000}
+        sizes={imageSizes(profileImages[0].img)}
         placeholder="blur"
-        priority={true}
+        preload={true}
       />
       <TextCard
         name={textCard02.name}
@@ -111,10 +111,9 @@ function GalleryStudio() {
         src={profileImages[1].img}
         alt={profileImages[1].desc}
         className="image"
-        width={1500}
-        height={2000}
+        sizes={imageSizes(profileImages[1].img)}
         placeholder="blur"
-        priority={true}
+        preload={true}
       />
       <TextCard
         name={textCard03.name}

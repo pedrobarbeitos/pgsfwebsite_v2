@@ -50,8 +50,9 @@
     gap: 30px;
     max-height: none;
     flex-wrap: wrap;
-    overflow-y: auto;
-    overflow: hidden;
+    // Let the page itself scroll vertically.
+    overflow: visible;
+    overscroll-behavior: auto;
   }
 
   .image {

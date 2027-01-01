@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import "@/styles/styles.sass";
 import Navbar from "./components/Navbar/navbar";
 import "./layout.scss";
+import { siteUrl } from "./lib/site";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -11,8 +12,13 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "PGSF Architects",
-  description: "London based architecture practice",
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    siteName: "PGSF Architects",
+    locale: "en_GB",
+    type: "website",
+    images: [{ url: "/B05.jpg", width: 2254, height: 1765 }],
+  },
 };
 
 export default function RootLayout({

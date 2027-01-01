@@ -15,7 +15,8 @@ function AboutCard() {
           We are a local architecture practice based in West London and run by a
           team of young and ambitious architects. We work on a variety of
           projects, from refurbishments and extensions to newly constructed
-          homes.
+          homes. We specialise in home renovations, house extensions and loft
+          conversions across London.
         </h2>
         <br></br>
         <h2>

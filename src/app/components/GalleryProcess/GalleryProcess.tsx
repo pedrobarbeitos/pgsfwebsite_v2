@@ -10,7 +10,7 @@ const textCard50 = {
   title: "how we work",
   desc1: "",
   desc2:
-    "We provide architectural services based on the RIBA Schedule of Works. You can scroll through this page to better understand what a building project may entail and the services we can offer. We also provide one-off packages, including interior design and bespoke furniture design. Every project is unique, so this process can be scaled up or down, depending on your needs.",
+    "We provide architectural services based on the RIBA Plan of Work. You can scroll through this page to better understand what a building project may entail and the services we can offer. We also provide one-off packages, including interior design and bespoke furniture design. Every project is unique, so this process can be scaled up or down, depending on your needs.",
   desc3:
     "Operating across London from our studio in Notting Hill, we are an ambitious and driven team, striving to ensure that each project is as enjoyable and successful as the last. We are an approachable studio and enjoy the opportunity to discuss any potential projects and collaborations. Do not hesitate to get in touch if you would like to discuss working together.",
 };
@@ -32,7 +32,7 @@ const textCard52 = {
   desc2:
     "We believe in a collaborative design process and we will discuss each aspect of the proposal in detail with you as the design develops. Weekly meetings will take place during this stage as we provide you with drawings, material samples, virtual and physical models that illustrate the qualities of your project and enable you to clearly envisage ideas.",
   desc3:
-    "When the project reaches the desired objectives a Plannning Application will be submitted to your local council. For smaller projects there is usually an eight week determination period, in which time the planners will consult with neighbours and relevant bodies. Other consents may be required, depending on the scope of the project.",
+    "When the project reaches the desired objectives a Planning Application will be submitted to your local council. For smaller projects there is usually an eight week determination period, in which time the planners will consult with neighbours and relevant bodies. Other consents may be required, depending on the scope of the project.",
 };
 
 const textCard53 = {
