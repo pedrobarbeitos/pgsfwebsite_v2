@@ -9,17 +9,6 @@ import Image from "next/image";
 import profileImages from "../../lib/profileImages";
 import { imageSizes } from "../../lib/imageSizes";
 
-const servicesCard = {
-  name: "What we do",
-  title: "Renovations, extensions and loft conversions",
-  desc1:
-    "Home renovations: we refurbish and reorganise houses and flats across London, improving layout, natural light, storage and materials while respecting the character of the building.",
-  desc2:
-    "House extensions: we design rear, side and wraparound extensions that connect the home to the garden. We prepare the planning application, the technical drawings and the information builders need to price the work.",
-  desc3:
-    "Loft conversions: we turn unused roof space into bedrooms, bathrooms and workspaces. We advise on planning and building regulations from the start and can stay involved until the work on site is complete.",
-};
-
 const textCard02 = {
   name: "Sara Feio",
   title: "BArch(Hons) DipArch ARB",
@@ -101,13 +90,6 @@ function GalleryStudio() {
   return (
     <div ref={scrollContainerRef} className="galleryStudio">
       <AboutCard />
-      <TextCard
-        name={servicesCard.name}
-        title={servicesCard.title}
-        description1={servicesCard.desc1}
-        description2={servicesCard.desc2}
-        description3={servicesCard.desc3}
-      />
       <Image
         key={profileImages[0].id}
         src={profileImages[0].img}
