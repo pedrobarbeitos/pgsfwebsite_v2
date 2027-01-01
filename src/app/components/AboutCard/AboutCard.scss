@@ -1,3 +1,16 @@
+// Keeps the company details visible on small laptop screens.
+@media only screen and (min-width: 901px) {
+  .textCard.aboutCard {
+    min-height: 540px;
+  }
+}
+
+.companyDetails {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
 .textCard {
   display: flex;
   justify-content: space-between;
