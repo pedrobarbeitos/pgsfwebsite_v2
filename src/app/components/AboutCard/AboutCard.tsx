@@ -13,9 +13,9 @@ function AboutCard() {
       <div className="botText">
         <h2>
           We are a local architecture practice based in West London and run by a
-          team of young and ambitious architects. We work on a variety of
-          projects, from refurbishments and extensions to newly constructed
-          homes.
+          team of young and ambitious architects. We focus on smaller
+          residential projects across London, from home renovations to
+          extensions and loft conversions.
         </h2>
         <br></br>
         <h2>

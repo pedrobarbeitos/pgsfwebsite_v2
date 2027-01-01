@@ -5,6 +5,7 @@ import "./Gallery.scss";
 import Image from "next/image";
 import ContactCard from "../ContactCard/ContactCard";
 import images from "../../lib/images";
+import { imageSizes } from "../../lib/imageSizes";
 
 function Gallery() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -64,16 +65,16 @@ function Gallery() {
 
   return (
     <div ref={scrollContainerRef} className="galleryContainer">
-      {images.map((item) => (
+      {images.map((item, index) => (
         <Image
           key={item.id}
           src={item.img}
           alt={item.desc}
           className="image"
-          width={2248}
-          height={1780}
+          sizes={imageSizes(item.img)}
           placeholder="blur"
-          priority={true}
+          // Load the first few photos straight away and the rest on scroll.
+          preload={index < 3}
         />
       ))}
       <ContactCard />
